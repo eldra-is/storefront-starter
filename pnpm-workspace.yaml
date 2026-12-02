@@ -4,3 +4,7 @@ minimumReleaseAgeExclude:
   - '@eldrajs/sdk'
   - '@eldrajs/rich-text'
   - '@eldrajs/vue'
+overrides:
+  # cross-spawn below 7.1.0 has GHSA-ghv9-86vm-4v8m; every dependent asks for ^7, and pnpm update
+  # leaves some of them on 7.0.6. Drop this when the lockfile no longer holds a cross-spawn below 7.1.0.
+  'cross-spawn@<7.1.0': ^7.1.2
